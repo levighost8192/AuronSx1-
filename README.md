@@ -1,130 +1,394 @@
-AuronSx1
 
-Emulador de PlayStation 1 nativo para Android
+<div align="center">
 
-O AuronSx1 é um projeto de emulador de PlayStation 1 desenvolvido com núcleo próprio em C e aplicativo Android integrado por JNI.
+<img src="android/icon/AuronSx1_icon_512.png" width="180" alt="AuronSx1 Logo">
 
-O projeto busca oferecer uma experiência de emulação leve, com foco em desempenho, compatibilidade e recursos de personalização.
+# AuronSx1
 
-Recursos
+### PlayStation 1 Emulator for Android
 
-- Núcleo de emulação desenvolvido em C.
+**Um projeto independente de emulação de PlayStation 1 desenvolvido em C e Java/Kotlin para Android.**
+
+<br>
+
+![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![C](https://img.shields.io/badge/Core-C-00599C?logo=c&logoColor=white)
+![Java](https://img.shields.io/badge/Android-Java-orange?logo=openjdk&logoColor=white)
+![Version](https://img.shields.io/badge/Version-35-red)
+![License](https://img.shields.io/badge/License-GPL--3.0-blue)
+
+</div>
+
+---
+
+## Sobre o projeto
+
+O **AuronSx1** é um emulador de PlayStation 1 para dispositivos Android, desenvolvido com um núcleo próprio de emulação em linguagem C e uma interface Android integrada através de JNI.
+
+O projeto foi desenvolvido com foco em desempenho, compatibilidade, precisão e personalização da experiência de jogo.
+
+O núcleo implementa os principais componentes do hardware original do PlayStation 1, incluindo CPU, GPU, GTE, SPU, CD-ROM, DMA, timers e sistema de memória.
+
+O objetivo é construir uma solução independente de emulação, com arquitetura própria e recursos que permitam executar jogos clássicos em dispositivos Android.
+
+## Identidade visual
+
+<div align="center">
+
+<img src="android/icon/AuronSx1_icon_512.png" width="150" alt="Ícone oficial AuronSx1">
+
+**AuronSx1 — Built from the ground up.**
+
+</div>
+
+---
+
+## Capturas de tela
+
+### Interface e jogabilidade
+
+<div align="center">
+
+<img src="imagens/01_menu_principal.png" width="85%" alt="Biblioteca de jogos">
+
+*Biblioteca de jogos*
+
+<img src="imagens/02_anel_start_game.png" width="85%" alt="Tela de inicialização">
+
+*Inicialização do jogo*
+
+<img src="imagens/05_fase_inicio.png" width="85%" alt="Gameplay">
+
+*Jogo em execução*
+
+<img src="OSD_previa.png" width="85%" alt="Estatísticas na tela">
+
+*Visualização de informações de desempenho*
+
+</div>
+
+### Comparação gráfica
+
+<div align="center">
+
+<img src="imagens/bb_antes_depois_240p.png" width="90%" alt="Comparação de resolução">
+
+*Comparação de resolução interna*
+
+<img src="imagens/bb_antes_depois_alta_resolucao.png" width="90%" alt="Comparação em alta resolução">
+
+*Renderização em alta resolução*
+
+</div>
+
+### Renderização Widescreen
+
+<div align="center">
+
+<img src="imagens/ws_bugs_bunny_4x3_vs_16x9.png" width="90%" alt="Comparação widescreen Bugs Bunny">
+
+*Comparação 4:3 e 16:9*
+
+<img src="imagens/ws_tomb_raider_4x3_vs_16x9.png" width="90%" alt="Comparação widescreen Tomb Raider">
+
+*Campo de visão ampliado*
+
+</div>
+
+---
+
+## Principais funcionalidades
+
+### Núcleo de emulação
+
 - CPU MIPS R3000A.
-- Emulação de GPU e GTE.
-- Sistema de áudio SPU com 24 vozes ADPCM.
-- Suporte a BIOS original do PlayStation 1.
-- Biblioteca de jogos com capas.
-- Controles virtuais na tela.
-- Suporte a controles externos (Gamepad).
-- Cartão de memória virtual persistente.
-- Sistema de Save States com 10 slots por jogo.
-- Salvamento automático do progresso.
-- Configurações individuais para cada jogo.
-- Ajuste de proporção de tela.
-- Suporte a Widescreen.
-- Resolução interna configurável de 240p até 4K.
-- Inicialização rápida (Fast Boot).
-- Estatísticas de desempenho.
-- Ajuste de velocidade de emulação de 1% até 300%.
+- Interpretador de instruções e núcleo em blocos (threaded code).
+- COP0.
+- GTE com operações geométricas.
+- GPU com renderização por software.
+- SPU com 24 vozes ADPCM.
+- Sistema de CD-ROM.
+- DMA e interrupções.
+- Timers e VBlank.
+- Cartão de memória virtual.
+- Suporte a áudio CD-XA.
+- Leitura de discos com múltiplas faixas.
 
-Formatos de jogos
+### Sistema gráfico
 
-O núcleo possui suporte aos seguintes formatos:
+- Resolução interna de 240p até 4K.
+- Renderização em alta resolução por software.
+- Proporções de tela configuráveis.
+- Renderização Widescreen com ampliação do campo de visão em jogos 3D compatíveis.
+- Estatísticas de desempenho na tela.
+- Ajuste de threads de renderização.
 
-- CHD
-- BIN
-- CUE
-- ISO
+**Resoluções disponíveis:**
 
-Sistema gráfico e áudio
+| Resolução | Escala |
+|---|---:|
+| 240p | 1x |
+| 480p | 2x |
+| 720p | 3x |
+| 1080p | 4,5x |
+| 1440p | 6x |
+| 4K | 9x |
 
-O projeto possui renderização por GPU em software no núcleo, com integração ao aplicativo Android através de OpenGL ES 2.
+A resolução interna é gerada pelo próprio renderizador, não sendo apenas uma ampliação da imagem original.
 
-O sistema de áudio utiliza AudioTrack e possui suporte a áudio estéreo de 44,1 kHz.
+### Sistema de áudio
 
-A versão 35 introduz um sistema de ajuste de velocidade com preservação do tom do áudio através de processamento WSOLA.
+- 24 vozes ADPCM.
+- ADSR e controle de pitch.
+- Áudio estéreo de 44,1 kHz.
+- CD-XA.
+- CD-DA em arquivos CUE.
+- CD-DA em CHD.
+- Ajuste de velocidade com preservação do tom através de WSOLA.
 
-Configurações
+### Controles
 
-O AuronSx1 oferece configurações globais e individuais por jogo.
+- Controles virtuais multitoque.
+- Suporte a controles físicos USB e Bluetooth.
+- Direcional digital.
+- Analógicos.
+- Start e Select.
+- Gatilhos.
+- Configuração de zona morta.
+- Opção para ocultar controles virtuais quando um gamepad está conectado.
 
-Entre as opções disponíveis estão:
+### Save States
+
+- 10 slots de salvamento por jogo.
+- Miniaturas dos estados.
+- Data e hora dos salvamentos.
+- Salvar, carregar e apagar estados.
+- Salvamento automático ao sair do jogo.
+- Continuação de onde o jogador parou.
+- Cartão de memória individual por jogo.
+
+### Configurações individuais
+
+Cada jogo pode possuir configurações próprias, incluindo:
 
 - Resolução interna.
-- Threads.
+- Threads de renderização.
 - Proporção de tela.
 - Widescreen.
 - Boot rápido.
 - Estatísticas.
-- Configurações de controles.
+- Configurações de analógicos.
 - Velocidade de emulação.
 
-Requisitos
+### Controle de velocidade
 
-- Dispositivo Android compatível.
-- BIOS original de PlayStation 1 fornecida pelo próprio usuário.
-- Imagens de jogos compatíveis.
+A versão 35 introduz controle de velocidade de emulação de **1% até 300%**.
 
-Importante: o emulador não acompanha BIOS ou jogos.
+- Ajuste em tempo real.
+- Atalhos de velocidade.
+- Limitador de quadros.
+- Ajuste individual por jogo.
+- Áudio acompanhando a velocidade sem alteração de tom.
 
-Instalação e compilação
+---
 
-O projeto Android utiliza:
+## Formatos de jogos
+
+O projeto possui suporte aos seguintes formatos:
+
+| Formato | Descrição |
+|---|---|
+| CHD | Imagens de disco compactadas |
+| CUE/BIN | Imagens de disco com faixas |
+| ISO | Imagens de disco |
+
+O núcleo possui leitura de setores de disco e suporte a imagens BIN de 2352 bytes e ISO de 2048 bytes.
+
+---
+
+## Arquitetura do projeto
+
+O AuronSx1 utiliza um núcleo escrito em C, integrado ao Android através de JNI.
+
+| Tecnologia | Utilização |
+|---|---|
+| C | Núcleo de emulação |
+| Java | Interface Android |
+| JNI | Comunicação entre Java e C |
+| OpenGL ES 2.0 | Apresentação gráfica |
+| AudioTrack | Reprodução de áudio |
+| CMake | Compilação nativa |
+| Android NDK | Compilação para Android |
+
+### Estrutura de diretórios
+
+```text
+AuronSx1/
+│
+├── android/
+│   ├── app/
+│   │   └── src/main/
+│   │       ├── cpp/
+│   │       │   ├── native-lib.cpp
+│   │       │   └── CMakeLists.txt
+│   │       │
+│   │       └── java/
+│   │           └── com/personal/ps1emu/
+│   │
+│   ├── icon/
+│   │   ├── AuronSx1_icon_512.png
+│   │   └── AuronSx1_icon_source.png
+│   │
+│   └── build.gradle
+│
+├── emu/
+│   ├── cpu.c
+│   ├── bus.c
+│   ├── cd.c
+│   ├── chd.c
+│   ├── gpu.c
+│   ├── gte.c
+│   ├── spu.c
+│   ├── sio.c
+│   ├── xa.c
+│   ├── mdec.c
+│   ├── psx.c
+│   ├── savestate.c
+│   └── emu.h
+│
+├── tests/
+│
+├── imagens/
+│
+├── ANDROID.md
+├── CHANGES_v35.md
+├── README.md
+└── LICENSE
+```
+
+---
+
+## Histórico de desenvolvimento
+
+O AuronSx1 possui um histórico de desenvolvimento contínuo, com melhorias no núcleo, gráficos, áudio, controles e funcionalidades Android.
+
+| Versão | Desenvolvimento |
+|---|---|
+| v13 | Resolução interna real de 240p até 4K |
+| v25 | CD-DA e discos CUE com múltiplas faixas |
+| v26 | Núcleo de CPU em blocos |
+| v27 | CD-DA em arquivos CHD |
+| v28 | Correções na geometria da GPU |
+| v31 | Renderização Widescreen |
+| v32 | Sistema de Save States com 10 slots |
+| v33 | Salvamento automático e cartão por jogo |
+| v34 | Configurações individuais por jogo |
+| v35 | Controle de velocidade de 1% até 300% |
+
+Para consultar as alterações completas, veja os arquivos `CHANGES_vXX.md` disponíveis no repositório.
+
+---
+
+## Compilação para Android
+
+O projeto utiliza Android Studio, Android SDK, NDK e CMake.
+
+### Requisitos
 
 - Android SDK 34.
 - Android NDK.
 - CMake 3.22.1.
-- Java/Kotlin e C++.
-- JNI.
-- OpenGL ES 2.
-- Android AudioTrack.
+- Java 17.
+- Android Studio.
 
-Para compilar, abra a pasta "android/" no Android Studio e configure as ferramentas necessárias.
+### Como compilar
 
-Consulte o arquivo "ANDROID.md" para obter instruções adicionais.
+1. Clone ou baixe o repositório.
+2. Abra a pasta `android/` no Android Studio.
+3. Configure o SDK e o NDK necessários.
+4. Aguarde a sincronização do Gradle.
+5. Compile o projeto para gerar o APK.
 
-Histórico de versões
+O projeto configura as arquiteturas `arm64-v8a` e `x86_64`.
 
-Versão| Recursos
-v13| Resolução interna de 240p até 4K
-v25| CD-DA e suporte a discos com múltiplas faixas
-v26| Núcleo de CPU em blocos
-v27| CD-DA em arquivos CHD
-v28| Correções na geometria da GPU
-v31| Renderização Widescreen
-v32| Sistema de Save States
-v33| Salvamento automático e cartão por jogo
-v34| Configurações individuais por jogo
-v35| Velocidade de emulação de 1% até 300%
-
-Testes e compatibilidade
-
-O núcleo foi testado em Linux x86-64 com BIOS SCPH1001 e jogos como:
-
-- Crash Bandicoot 2 (USA)
-- Crash Team Racing (USA)
-- Tomb Raider (USA Rev 1)
-
-O projeto possui testes automatizados para diferentes componentes do emulador.
-
-Observação: a versão geral do aplicativo Android precisa de compilação e testes adicionais em dispositivos reais. A compatibilidade ainda está em desenvolvimento.
-
-Estrutura do projeto
-
-- "emu/" — Núcleo de emulação em C.
-- "android/" — Aplicativo Android e integração nativa.
-- "tests/" — Testes automatizados.
-- "ANDROID.md" — Instruções de compilação.
-- "CHANGES_v35.md" — Alterações da versão 35.
-
-Licença
-
-Este projeto está distribuído sob a licença GNU General Public License v3.0 (GPL-3.0).
-
-Consulte o arquivo "LICENSE" para conhecer os termos completos.
+Consulte `ANDROID.md` para instruções adicionais.
 
 ---
 
-AuronSx1 — Projeto independente de emulação de PlayStation 1 para Android.
+## Testes e compatibilidade
 
-Desenvolvido por TestadorPs2.
+O núcleo possui testes automatizados para diferentes componentes e funcionalidades.
+
+Entre eles:
+
+- Testes de CPU.
+- Testes de GTE.
+- Testes de GPU.
+- Testes de CD-ROM.
+- Testes de áudio.
+- Testes de Save States.
+- Testes de velocidade.
+- Testes de configurações por jogo.
+
+Os testes documentados foram realizados principalmente em ambiente Linux x86-64.
+
+Alguns recursos ainda precisam de validação adicional no aplicativo Android completo.
+
+### Jogos utilizados nos testes documentados
+
+- Crash Bandicoot 2 (USA).
+- Crash Team Racing (USA).
+- Tomb Raider (USA Rev 1).
+- Bugs Bunny: Lost in Time.
+
+**A compatibilidade não é garantida para todos os jogos.**
+
+---
+
+## Limitações conhecidas
+
+O projeto continua em desenvolvimento.
+
+Algumas limitações documentadas:
+
+- Reverb do SPU ainda pendente.
+- Limitações na precisão de ciclos da CPU.
+- Compatibilidade gráfica incompleta em alguns casos de borda.
+- Segundo controle, DualShock e multitap ainda pendentes no núcleo.
+- Widescreen depende da utilização do GTE pelo jogo.
+- A renderização em resoluções elevadas pode exigir bastante processamento e memória.
+- A compatibilidade precisa continuar sendo ampliada e testada.
+
+---
+
+## BIOS e jogos
+
+O AuronSx1 **não acompanha BIOS ou imagens de jogos**.
+
+Para utilizar o emulador, o usuário precisa fornecer sua própria BIOS compatível de PlayStation 1 e imagens de jogos obtidas legalmente.
+
+O projeto não distribui arquivos proprietários da Sony ou de jogos comerciais.
+
+---
+
+## Licença
+
+Este projeto está disponibilizado sob a licença **GNU General Public License v3.0 (GPL-3.0)**.
+
+Consulte o arquivo `LICENSE` para conhecer os termos completos.
+
+---
+
+<div align="center">
+
+<img src="android/icon/AuronSx1_icon_512.png" width="85" alt="AuronSx1">
+
+# AuronSx1
+
+**Independent PlayStation 1 Emulator for Android**
+
+Desenvolvido por **TestadorPs2**.
+
+*Um projeto independente, desenvolvido com dedicação à emulação e preservação dos jogos clássicos.*
+
+</div>
