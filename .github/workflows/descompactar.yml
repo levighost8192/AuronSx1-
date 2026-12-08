@@ -1,0 +1,27 @@
+name: Descompactar zip
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  descompactar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extrair o zip e mover para a raiz
+        run: |
+          unzip -q AuronSx1_v37_corrigido.zip
+          cp -a AuronSx1/. .
+          rm -rf AuronSx1 AuronSx1_v37_corrigido.zip
+
+      - name: Enviar para o repositorio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "AuronSx1 v37"
+          git push
