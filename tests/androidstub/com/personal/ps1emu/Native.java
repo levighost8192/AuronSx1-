@@ -1,0 +1,1 @@
+package com.personal.ps1emu; public class Native { public static int pad=0xffff; public static boolean req; public static void setAnalogRequest(boolean b){req=b;} public static void setAnalogReal(boolean b){} public static void setPad(int p){pad=p;} public static void setSticks(int a,int b,int c,int d){} }

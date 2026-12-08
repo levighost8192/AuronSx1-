@@ -1,0 +1,2 @@
+package android.graphics; public class Paint { public static final int ANTI_ALIAS_FLAG=1; public enum Style{FILL,STROKE} public enum Join{ROUND} public enum Cap{ROUND} public enum Align{CENTER}
+ public Paint(int f){} public void setStyle(Style s){} public void setStrokeJoin(Join j){} public void setStrokeCap(Cap c){} public void setColor(int c){} public void setAlpha(int a){} public void setStrokeWidth(float w){} public void setTextAlign(Align a){} public void setFakeBoldText(boolean b){} public void setTextSize(float s){} public void setPathEffect(PathEffect e){} }
